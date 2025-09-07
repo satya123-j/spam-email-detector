@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spam Email Detector</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>Spam Email Detector</h1>
+    <p>Paste your email text below and click Detect.</p>
+    <form method="POST">
+      <textarea name="email" placeholder="Paste email text here..." required></textarea>
+      <button type="submit">Detect Spam</button>
+    </form>
+
+    {% if result %}
+    <div class="card">
+      <h2>Result: {{ result.label }}</h2>
+      <p>Final Score: <strong>{{ result.final_score }}</strong></p>
+    </div>
+
+    <div class="card">
+      <h3>Explanation</h3>
+      <ul>
+        <li><strong>ML Spam Probability:</strong> {{ details.probability_spam }}</li>
+        <li><strong>Rule Matches:</strong> {{ details.rule_match_count }}</li>
+        {% if details.matched_rules and details.matched_rules|length > 0 %}
+          <li><strong>Matched Patterns:</strong>
+            <ul>
+              {% for pat in details.matched_rules %}
+                <li><code>{{ pat }}</code></li>
+              {% endfor %}
+            </ul>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>

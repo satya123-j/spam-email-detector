@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Spam Email Detector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f9f9f9;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            margin-bottom: 10px;
+            padding: 10px;
+            font-size: 14px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .card {
+            background: #f4f6f9;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        table, th, td {
+            border: 1px solid #aaa;
+        }
+        th, td {
+            padding: 6px;
+            text-align: left;
+        }
+        th {
+            background: #eee;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📧 Spam Email Detector</h1>
+    <form method="POST">
+        <textarea name="email" placeholder="Paste your email message here..."></textarea><br>
+        <button type="submit">Detect Spam</button>
+    </form>
+
+    {% if result %}
+    <div class="card">
+        <h2>Result: {{ result.label }}</h2>
+        <p><b>Final Score:</b> {{ result.final_score }}</p>
+    </div>
+    {% endif %}
+
+    {% if details %}
+    <div class="card">
+        <h3>Explanation</h3>
+        <p><b>ML Spam Probability:</b> {{ details.probability_spam }}</p>
+        <p><b>Rule Match Count:</b> {{ details.rule_match_count }}</p>
+        <p><b>Matched Rules:</b>
+            {% if details.matched_rules %}
+                {{ details.matched_rules }}
+            {% else %}
+                None
+            {% endif %}
+        </p>
+    </div>
+    {% endif %}
+
+    {% if match_counts %}
+    <div class="card">
+        <h3>Rule Match Counts</h3>
+        <table>
+            <tr>
+                <th>Pattern</th>
+                <th>Number of Matches</th>
+            </tr>
+            {% for pat, count in match_counts.items() %}
+            <tr>
+                <td><code>{{ pat }}</code></td>
+                <td style="text-align:center">{{ count }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+
+    {% if pattern %}
+    <div class="card">
+        <h3>Finite Automaton Simulation (TOC demo)</h3>
+        <p><b>Rule (raw):</b> <code>{{ pattern }}</code></p>
+        <p><b>Accepted?</b> {{ 'Yes ✅' if accepted else 'No ❌' }}</p>
+        <table>
+            <tr>
+                <th>Index</th>
+                <th>Character</th>
+                <th>Transition</th>
+            </tr>
+            {% for i, ch, trans in fa_states %}
+            <tr>
+                <td style="text-align:center">{{ i }}</td>
+                <td style="text-align:center"><code>{{ ch }}</code></td>
+                <td>{{ trans }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
