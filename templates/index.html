@@ -111,6 +111,10 @@
     <div class="card">
         <h3>Finite Automaton Simulation (TOC demo)</h3>
         <p><b>Rule (raw):</b> <code>{{ pattern }}</code></p>
+        {% if matched_substring %}
+            <p><b>Matched substring:</b> <code>{{ matched_substring }}</code> 
+               <small>(start index: {{ matched_start }})</small></p>
+        {% endif %}
         <p><b>Accepted?</b> {{ 'Yes ✅' if accepted else 'No ❌' }}</p>
         <table>
             <tr>
